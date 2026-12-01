@@ -1,0 +1,1133 @@
+/* ==========================================================================
+   CINEMATIC MINIMALIST EDITORIAL SYSTEM (Rockstar VI Scroll Choreography)
+   Real photographic scenery plates, scroll-scrubbed clip-path wipes,
+   pinned horizontal filmstrip reel, fluted optical glass, live signal pulses.
+   Zero neon slop. Zero rounded glassmorphism pills.
+   ========================================================================== */
+
+:root {
+  --display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --bg: #08080a;
+  --surface: #0d0d10;
+  --ink: #f3f1ec;
+  --ink-muted: #a09fa6;
+  --ink-dim: #63626a;
+  --line: rgba(243, 241, 236, 0.14);
+  --line-strong: rgba(243, 241, 236, 0.34);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pad-x: clamp(20px, 5vw, 72px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   MINIMAL CORNER CHROME
+   ========================================================================== */
+.corner-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 2.6vw, 30px) var(--pad-x);
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.corner-nav > * {
+  pointer-events: auto;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.38rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.corner-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.scroll-readout {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #fff;
+  opacity: 0.8;
+}
+
+.menu-trigger {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.menu-lines {
+  width: 22px;
+  display: grid;
+  gap: 5px;
+}
+
+.menu-lines span {
+  display: block;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease), opacity 0.25s;
+}
+
+.menu-trigger.open .menu-lines span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.menu-trigger.open .menu-lines span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.progress-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100vh;
+  z-index: 55;
+  background: rgba(243, 241, 236, 0.07);
+  pointer-events: none;
+}
+
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+/* Fullscreen Chapter Index Overlay */
+.index-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  background: #070709;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(76px, 10vh, 108px) var(--pad-x) clamp(22px, 3vh, 36px);
+  overflow-y: auto;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: clip-path 0.65s var(--ease);
+}
+
+.index-overlay.open {
+  clip-path: inset(0 0 0% 0);
+  pointer-events: auto;
+}
+
+.index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.index-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.index-link {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(10px, 1.5vh, 17px) 0;
+  text-align: left;
+  transition: padding-left 0.35s var(--ease);
+}
+
+.index-link:hover {
+  padding-left: 14px;
+}
+
+.index-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.6vw, 3.1rem);
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.index-num {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.14em;
+}
+
+.index-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   SCENE 00 — SCENIC MASK-ZOOM HERO (Full-Bleed Twilight Scenery Curtain)
+   ========================================================================== */
+.hero-pin-stage {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #08080a;
+}
+
+.hero-signal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* Subtle atmospheric dusk backdrop visible after diving through BHUMITH */
+.hero-inner-scenery {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  filter: saturate(0.75) contrast(1.08) brightness(0.62);
+  will-change: transform, opacity;
+}
+
+/* Viewport-locked Canvas Scenery Curtain with monumental BHUMITH cutout */
+.hero-mask-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-reveal-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 var(--pad-x) clamp(44px, 7vh, 84px);
+  opacity: 0;
+  transform: translateY(36px);
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 10, 0.08) 0%,
+    rgba(8, 8, 10, 0.35) 55%,
+    rgba(8, 8, 10, 0.86) 100%
+  );
+}
+
+.hero-reveal-layer.interactive {
+  pointer-events: auto;
+}
+
+.hero-kicker {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 241, 236, 0.72);
+  margin: 0 0 18px;
+}
+
+.hero-statement {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(1.45rem, 3.1vw, 2.85rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  max-width: 29ch;
+  margin: 0;
+  color: var(--ink);
+}
+
+.hero-statement strong {
+  font-weight: 500;
+  color: #fff;
+}
+
+.hero-meta-row {
+  margin-top: clamp(28px, 4.5vh, 48px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: clamp(22px, 3.5vh, 36px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f3f1ec;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+
+.scroll-cue-bar {
+  width: 1px;
+  height: 36px;
+  background: currentColor;
+  transform-origin: top;
+  animation: cue-pulse 2s var(--ease) infinite;
+}
+
+@keyframes cue-pulse {
+  0% { transform: scaleY(0); opacity: 0; }
+  45% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+
+/* ==========================================================================
+   SHARED CHAPTER PRIMITIVES
+   ========================================================================== */
+.chapter {
+  position: relative;
+  padding: clamp(96px, 12vh, 156px) var(--pad-x);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.chapter-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 1320px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.chapter-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(36px, 5.5vh, 68px);
+}
+
+.chapter-code {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.chapter-heading {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3.6rem, 9.5vw, 9.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.editorial-copy {
+  font-size: clamp(1.06rem, 1.45vw, 1.32rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(243, 241, 236, 0.78);
+  margin: 0;
+  max-width: 39ch;
+}
+
+.editorial-copy strong {
+  color: #fff;
+  font-weight: 500;
+}
+
+.arch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.25s, gap 0.3s var(--ease);
+}
+
+.arch-link:hover {
+  border-color: currentColor;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   CHAPTER 01 — BACKEND ARCHITECTURE (Brutalist Film Plate + Signal Pulse)
+   ========================================================================== */
+.backend-chapter {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.chapter-bg-media {
+  position: absolute;
+  inset: -12% 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.chapter-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.signal-pulse-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.backend-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+}
+
+.backend-console {
+  background: rgba(8, 8, 10, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(243, 241, 236, 0.16);
+  padding: clamp(20px, 2.8vw, 32px);
+}
+
+.endpoint-list {
+  border-top: 1px solid var(--line);
+}
+
+.endpoint-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.endpoint-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+  transition: color 0.2s, padding-left 0.3s var(--ease);
+}
+
+.endpoint-btn:hover,
+.endpoint-btn.active {
+  color: #fff;
+  padding-left: 8px;
+}
+
+.endpoint-method {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-dim);
+}
+
+.endpoint-btn.active .endpoint-method {
+  color: #fff;
+}
+
+.endpoint-drawer {
+  margin-top: 18px;
+  background: rgba(5, 5, 7, 0.88);
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+}
+
+.endpoint-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.endpoint-pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.77rem;
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   CHAPTER 02 — KIKS STUDIOS (Daylight Architectural Scenery Polarity Flip)
+   ========================================================================== */
+.studio-chapter {
+  background: #e9e4da;
+  color: #111113;
+  border-top: 1px solid rgba(17, 17, 19, 0.14);
+  padding-block: clamp(72px, 9vh, 128px);
+}
+
+.studio-chapter .chapter-code {
+  color: rgba(17, 17, 19, 0.56);
+}
+
+.studio-frame {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(17, 17, 19, 0.18);
+  overflow: hidden;
+  will-change: clip-path, transform;
+}
+
+.studio-photo {
+  position: absolute;
+  inset: -8%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.studio-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(233, 228, 218, 0.22) 0%,
+    rgba(14, 13, 12, 0.12) 38%,
+    rgba(10, 10, 12, 0.84) 100%
+  );
+  z-index: 1;
+}
+
+.studio-top-meta {
+  position: relative;
+  z-index: 2;
+  padding: clamp(22px, 3vw, 40px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #111113;
+}
+
+.studio-pill-tag {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  background: rgba(243, 241, 236, 0.86);
+  color: #111113;
+  border: 1px solid rgba(17, 17, 19, 0.16);
+}
+
+.studio-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(24px, 4vw, 56px);
+  color: #f3f1ec;
+  display: grid;
+  gap: clamp(24px, 3.6vw, 44px);
+}
+
+.studio-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.studio-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(243, 241, 236, 0.24);
+}
+
+.studio-fact {
+  padding: 20px 18px 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+.studio-fact-label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: rgba(243, 241, 236, 0.56);
+}
+
+.studio-fact-value {
+  font-size: 0.98rem;
+  color: #f3f1ec;
+}
+
+/* ==========================================================================
+   CHAPTER 03 — RECYCLO (Shrouded Monolith + Fluted Optical Glass Distortion)
+   ========================================================================== */
+.stealth-chapter {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  background: #050507;
+}
+
+.fluted-glass-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.055) 0px,
+    rgba(255, 255, 255, 0.01) 6px,
+    rgba(0, 0, 0, 0.34) 14px,
+    rgba(255, 255, 255, 0.03) 22px,
+    rgba(0, 0, 0, 0.22) 28px
+  );
+  backdrop-filter: blur(11px) contrast(1.12);
+  -webkit-backdrop-filter: blur(11px) contrast(1.12);
+  transition: backdrop-filter 0.3s;
+}
+
+/* Soft circular cursor lens that subtly shifts clarity over the mist */
+.stealth-lens {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.85;
+  filter: contrast(1.1) brightness(0.95);
+  -webkit-mask-image: radial-gradient(
+    200px circle at var(--sx, -400px) var(--sy, -400px),
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.25) 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    200px circle at var(--sx, -400px) var(--sy, -400px),
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.25) 55%,
+    transparent 100%
+  );
+}
+
+.stealth-stage {
+  position: relative;
+  z-index: 3;
+  padding: clamp(42px, 6vh, 76px) 0;
+  border-top: 1px solid rgba(243, 241, 236, 0.2);
+  border-bottom: 1px solid rgba(243, 241, 236, 0.2);
+}
+
+.stealth-foreground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 32px;
+}
+
+.stealth-redacted {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: rgba(243, 241, 236, 0.62);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   CHAPTER 04 — PINNED HORIZONTAL EDITORIAL REEL (Rockstar VI Filmstrip)
+   ========================================================================== */
+.reel-section {
+  position: relative;
+  height: 100vh;
+  background: #09090c;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(82px, 10vh, 112px) 0 clamp(32px, 4.5vh, 52px);
+}
+
+.reel-header {
+  padding-inline: var(--pad-x);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.reel-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-inline: var(--pad-x);
+}
+
+.reel-track {
+  display: flex;
+  gap: clamp(20px, 3vw, 40px);
+  will-change: transform;
+}
+
+.reel-plate {
+  position: relative;
+  flex: 0 0 min(68vw, 760px);
+  height: clamp(380px, 56vh, 520px);
+  border: 1px solid rgba(243, 241, 236, 0.16);
+  background: #0d0d11;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 3.2vw, 42px);
+}
+
+.reel-plate-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.36;
+  filter: grayscale(0.45) contrast(1.08);
+  transition: transform 0.7s var(--ease), opacity 0.5s;
+}
+
+.reel-plate:hover .reel-plate-bg {
+  transform: scale(1.05);
+  opacity: 0.52;
+}
+
+.reel-plate-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 10, 0.35) 0%,
+    rgba(8, 8, 10, 0.55) 45%,
+    rgba(8, 8, 10, 0.92) 100%
+  );
+  z-index: 1;
+}
+
+.reel-plate-top,
+.reel-plate-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.reel-plate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.reel-big-num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 6vw, 5.4rem);
+  line-height: 0.85;
+  color: rgba(243, 241, 236, 0.22);
+}
+
+.reel-plate-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.reel-plate-desc {
+  margin: 0 0 18px;
+  max-width: 44ch;
+  color: rgba(243, 241, 236, 0.78);
+  font-weight: 300;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.reel-footer-bar {
+  padding-inline: var(--pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.reel-progress-track {
+  flex: 1;
+  max-width: 320px;
+  height: 1px;
+  background: var(--line);
+  position: relative;
+}
+
+.reel-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ==========================================================================
+   CHAPTER 05 — WORKS & EXPERIENCE (Minimalist Editorial Ledger)
+   ========================================================================== */
+.we-chapter {
+  background: #0b0b0e;
+}
+
+.we-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(40px, 6vh, 72px);
+}
+
+.we-tabs {
+  display: inline-flex;
+  border: 1px solid var(--line);
+}
+
+.we-tab {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  color: var(--ink-muted);
+  border-right: 1px solid var(--line);
+  transition: background 0.2s, color 0.2s;
+}
+
+.we-tab:last-child {
+  border-right: 0;
+}
+
+.we-tab:hover {
+  color: var(--ink);
+}
+
+.we-tab.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.we-layout {
+  display: grid;
+  gap: clamp(56px, 8vh, 96px);
+}
+
+.we-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 0;
+}
+
+.we-list {
+  display: grid;
+}
+
+.we-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.we-work-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 0.7fr) auto;
+  align-items: baseline;
+  gap: 18px;
+  padding: clamp(20px, 2.8vw, 30px) 0;
+  text-align: left;
+  transition: padding-left 0.35s var(--ease);
+}
+
+.we-work-trigger:hover {
+  padding-left: 10px;
+}
+
+.we-work-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.we-work-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s var(--ease);
+}
+
+.we-row.open .we-work-body {
+  grid-template-rows: 1fr;
+}
+
+.we-work-body-inner {
+  overflow: hidden;
+}
+
+.we-work-detail {
+  padding: 0 0 26px 74px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.we-work-detail p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ink-muted);
+  font-weight: 300;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 24px;
+  padding: clamp(22px, 3vw, 32px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.exp-role {
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+}
+
+.exp-org {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+.exp-detail {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(243, 241, 236, 0.76);
+}
+
+/* ==========================================================================
+   CHAPTER 06 — CLOSING (Echoing Dusk Scenery Horizon)
+   ========================================================================== */
+.closing-chapter {
+  min-height: 78vh;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(36px, 5vh, 64px);
+}
+
+.closing-headline {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(4.2rem, 13vw, 13.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.closing-links {
+  margin-top: clamp(36px, 6vh, 64px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.closing-link-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.footer-bar {
+  margin-top: clamp(56px, 9vh, 96px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba(243, 241, 236, 0.54);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+  .backend-grid,
+  .studio-facts,
+  .stealth-foreground {
+    grid-template-columns: 1fr;
+  }
+
+  .reel-plate {
+    flex: 0 0 84vw;
+  }
+
+  .we-work-trigger {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+  }
+
+  .we-work-type-col {
+    display: none;
+  }
+
+  .we-work-detail {
+    padding-left: 0;
+  }
+
+  .exp-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-bar {
+    animation: none;
+  }
+}
