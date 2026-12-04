@@ -38,19 +38,32 @@ export default function MinimalClosing() {
     };
     let rafId = 0;
 
-    const onPointerMove = (e) => {
+    const updateFromClientXY = (clientX, clientY) => {
       const rect = section.getBoundingClientRect();
-      const px = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
-      const py = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      const px = ((clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      const py = ((clientY - rect.top) / Math.max(1, rect.height)) * 100;
       state.tx = Math.max(0, Math.min(100, px));
       state.ty = Math.max(0, Math.min(100, py));
       state.active = true;
 
-      if (headlineRef.current) {
+      if (headlineRef.current && window.innerWidth >= 768) {
         const nx = (state.tx / 100 - 0.5) * 2;
         const ny = (state.ty / 100 - 0.5) * 2;
         headlineRef.current.style.transform = `translate3d(${(nx * 9).toFixed(2)}px, ${(ny * 5).toFixed(2)}px, 0)`;
       }
+    };
+
+    const onPointerMove = (e) => updateFromClientXY(e.clientX, e.clientY);
+
+    let touchIdleTimer = 0;
+    const onTouch = (e) => {
+      const touch = e.touches?.[0];
+      if (!touch) return;
+      updateFromClientXY(touch.clientX, touch.clientY);
+      clearTimeout(touchIdleTimer);
+      touchIdleTimer = window.setTimeout(() => {
+        state.active = false;
+      }, 2600);
     };
 
     const onPointerLeave = () => {
@@ -67,10 +80,12 @@ export default function MinimalClosing() {
 
     section.addEventListener('pointermove', onPointerMove);
     section.addEventListener('pointerleave', onPointerLeave);
+    section.addEventListener('touchstart', onTouch, { passive: true });
+    section.addEventListener('touchmove', onTouch, { passive: true });
     section.addEventListener('click', onClick);
 
     const tick = (now) => {
-      // Gentle autonomous studio lamp drift when cursor isn't hovering (looks alive on mobile too)
+      // Gentle autonomous studio lamp drift when cursor/finger isn't touching
       if (!state.active) {
         const t = now * 0.00038;
         state.tx = 50 + Math.sin(t) * 22;
@@ -89,8 +104,11 @@ export default function MinimalClosing() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      clearTimeout(touchIdleTimer);
       section.removeEventListener('pointermove', onPointerMove);
       section.removeEventListener('pointerleave', onPointerLeave);
+      section.removeEventListener('touchstart', onTouch);
+      section.removeEventListener('touchmove', onTouch);
       section.removeEventListener('click', onClick);
     };
   }, []);

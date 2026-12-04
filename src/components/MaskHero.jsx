@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function MaskHero() {
   const stageRef = useRef(null);
@@ -131,8 +132,11 @@ export default function MaskHero() {
         scrollP < 0.44 ? 1 : Math.max(0, 1 - (scrollP - 0.44) / 0.17);
 
       if (curtainAlpha > 0.002) {
-        const zoomScale = 1 + Math.pow(zoomPhase, 2.35) * 18;
-        const fontSize = Math.min(w * 0.23, h * 0.38, 360);
+        const isMobile = w < 640;
+        const zoomScale = 1 + Math.pow(zoomPhase, 2.35) * (isMobile ? 22 : 18);
+        const fontSize = isMobile
+          ? Math.min(w * 0.275, h * 0.34, 180)
+          : Math.min(w * 0.23, h * 0.38, 360);
 
         maskCtx.save();
         maskCtx.globalAlpha = curtainAlpha;
@@ -186,15 +190,17 @@ export default function MaskHero() {
 
   // GSAP ScrollTrigger pinned choreography driving smooth scrubbed progress
   useEffect(() => {
+    const isSmall = window.innerWidth < 768;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: stageRef.current,
           start: 'top top',
-          end: '+=190%',
+          end: isSmall ? '+=135%' : '+=190%',
           pin: true,
-          scrub: 1,
+          scrub: isSmall ? 0.65 : 1,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
           onUpdate: (self) => {
             setRevealInteractive(self.progress > 0.55);
           },
@@ -234,12 +240,21 @@ export default function MaskHero() {
     pointerRef.current.y = (e.clientY - rect.top) / Math.max(1, rect.height);
   };
 
+  const handleTouchMove = (e) => {
+    const touch = e.touches?.[0];
+    if (!touch) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    pointerRef.current.x = (touch.clientX - rect.left) / Math.max(1, rect.width);
+    pointerRef.current.y = (touch.clientY - rect.top) / Math.max(1, rect.height);
+  };
+
   return (
     <section
       id="top"
       ref={stageRef}
       className="hero-pin-stage"
       onPointerMove={handlePointerMove}
+      onTouchMove={handleTouchMove}
     >
       <div
         ref={innerSceneryRef}

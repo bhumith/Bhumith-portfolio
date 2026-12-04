@@ -238,10 +238,12 @@ export default function EditorialChapters() {
         );
       }
 
-      // Pinned horizontal-scroll editorial reel (Disciplines)
+      // Pinned horizontal-scroll editorial reel (Disciplines — exact flush math on desktop & mobile!)
       if (reelSectionRef.current && reelTrackRef.current) {
-        const getScrollDistance = () =>
-          Math.max(0, reelTrackRef.current.scrollWidth - window.innerWidth + 144);
+        const getScrollDistance = () => {
+          const pad = parseFloat(window.getComputedStyle(reelTrackRef.current).paddingLeft) || 20;
+          return Math.max(0, reelTrackRef.current.scrollWidth - window.innerWidth + pad);
+        };
 
         gsap.to(reelTrackRef.current, {
           x: () => -getScrollDistance(),
@@ -249,9 +251,9 @@ export default function EditorialChapters() {
           scrollTrigger: {
             trigger: reelSectionRef.current,
             start: 'top top',
-            end: () => `+=${Math.max(900, getScrollDistance() * 1.15)}`,
+            end: () => `+=${Math.max(window.innerWidth < 768 ? 640 : 900, getScrollDistance() * 1.1)}`,
             pin: true,
-            scrub: 1,
+            scrub: window.innerWidth < 768 ? 0.65 : 1,
             invalidateOnRefresh: true,
             anticipatePin: 1,
             onUpdate: (self) => {

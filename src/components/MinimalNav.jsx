@@ -39,6 +39,14 @@ export default function MinimalNav() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Lock background scroll on phones while the fullscreen chapter Index overlay is open
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
   const jumpTo = (selector) => {
     setOpen(false);
     if (selector === '#top') {
