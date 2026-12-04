@@ -37,7 +37,7 @@ export default function MaskHero() {
     img.onload = () => {
       imgReady = true;
     };
-    img.src = '/images/hero-scenery.jpg';
+    img.src = `${import.meta.env.BASE_URL}images/hero-scenery.jpg`;
 
     // Trigger re-measure once webfont is ready
     document.fonts?.ready?.then(() => {
@@ -259,7 +259,7 @@ export default function MaskHero() {
       <div
         ref={innerSceneryRef}
         className="hero-inner-scenery"
-        style={{ backgroundImage: 'url(/images/hero-scenery.jpg)' }}
+        style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-scenery.jpg)` }}
         aria-hidden="true"
       />
 

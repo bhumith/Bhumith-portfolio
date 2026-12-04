@@ -1070,7 +1070,6 @@ button {
 .closing-photo-reveal {
   position: absolute;
   inset: -4% 0;
-  background-image: url('/images/contact-nocturne.jpg'), url('/images/backend-arch.jpg');
   background-size: cover;
   background-position: center;
   pointer-events: none;

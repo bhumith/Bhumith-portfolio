@@ -120,10 +120,22 @@ export default function MinimalClosing() {
       className={`chapter closing-chapter ${beamBoost ? 'beam-boost' : ''} ${flashPulse ? 'beam-flash' : ''}`}
     >
       {/* Subtle ghost silhouette visible in obsidian darkness */}
-      <div className="closing-photo-ghost" aria-hidden="true" />
+      <div
+        className="closing-photo-ghost"
+        style={{
+          backgroundImage: `url(${import.meta.env.BASE_URL}images/contact-nocturne.jpg), url(${import.meta.env.BASE_URL}images/backend-arch.jpg)`,
+        }}
+        aria-hidden="true"
+      />
 
       {/* Cursor-masked high-contrast monochrome architectural scenery reveal */}
-      <div className="closing-photo-reveal" aria-hidden="true" />
+      <div
+        className="closing-photo-reveal"
+        style={{
+          backgroundImage: `url(${import.meta.env.BASE_URL}images/contact-nocturne.jpg), url(${import.meta.env.BASE_URL}images/backend-arch.jpg)`,
+        }}
+        aria-hidden="true"
+      />
 
       {/* Warm studio lamp rim halation following cursor */}
       <div className="closing-lamp-glow" aria-hidden="true" />

@@ -6,10 +6,11 @@ import { PORTFOLIO } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const BASE = import.meta.env.BASE_URL;
 const REEL_IMAGES = [
-  '/images/hero-scenery.jpg',
-  '/images/backend-arch.jpg',
-  '/images/recyclo-monolith.jpg',
+  `${BASE}images/hero-scenery.jpg`,
+  `${BASE}images/backend-arch.jpg`,
+  `${BASE}images/recyclo-monolith.jpg`,
 ];
 
 export default function EditorialChapters() {
@@ -298,7 +299,7 @@ export default function EditorialChapters() {
         <div
           ref={backendBgRef}
           className="chapter-bg-media"
-          style={{ backgroundImage: 'url(/images/backend-arch.jpg)' }}
+          style={{ backgroundImage: `url(${BASE}images/backend-arch.jpg)` }}
           aria-hidden="true"
         />
         <div
@@ -389,7 +390,7 @@ export default function EditorialChapters() {
             <div
               ref={studioPhotoRef}
               className="studio-photo"
-              style={{ backgroundImage: 'url(/images/kiks-studio.jpg)' }}
+              style={{ backgroundImage: `url(${BASE}images/kiks-studio.jpg)` }}
               aria-hidden="true"
             />
             <div className="studio-scrim" aria-hidden="true" />
@@ -444,7 +445,7 @@ export default function EditorialChapters() {
         <div
           ref={stealthBgRef}
           className="chapter-bg-media"
-          style={{ backgroundImage: 'url(/images/recyclo-monolith.jpg)' }}
+          style={{ backgroundImage: `url(${BASE}images/recyclo-monolith.jpg)` }}
           aria-hidden="true"
         />
 
@@ -454,7 +455,7 @@ export default function EditorialChapters() {
         {/* Subtle circular refraction lens following cursor */}
         <div
           className="stealth-lens"
-          style={{ backgroundImage: 'url(/images/recyclo-monolith.jpg)' }}
+          style={{ backgroundImage: `url(${BASE}images/recyclo-monolith.jpg)` }}
           aria-hidden="true"
         />
 
