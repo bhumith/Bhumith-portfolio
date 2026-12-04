@@ -1,41 +1,143 @@
-import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 
 export default function MinimalClosing() {
+  const sectionRef = useRef(null);
+  const headlineRef = useRef(null);
+  const [copied, setCopied] = useState(false);
+  const [beamBoost, setBeamBoost] = useState(false);
+  const [flashPulse, setFlashPulse] = useState(false);
+
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
     PORTFOLIO.links.email
   )}`;
 
+  const handleCopyEmail = async (e) => {
+    if (e) e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(PORTFOLIO.links.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  // Silky spring-lerped Cursor Spotlight Photo Reveal + gentle idle drift on touch/mobile
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const state = {
+      x: 50,
+      y: 48,
+      tx: 50,
+      ty: 48,
+      active: false,
+    };
+    let rafId = 0;
+
+    const onPointerMove = (e) => {
+      const rect = section.getBoundingClientRect();
+      const px = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      const py = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      state.tx = Math.max(0, Math.min(100, px));
+      state.ty = Math.max(0, Math.min(100, py));
+      state.active = true;
+
+      if (headlineRef.current) {
+        const nx = (state.tx / 100 - 0.5) * 2;
+        const ny = (state.ty / 100 - 0.5) * 2;
+        headlineRef.current.style.transform = `translate3d(${(nx * 9).toFixed(2)}px, ${(ny * 5).toFixed(2)}px, 0)`;
+      }
+    };
+
+    const onPointerLeave = () => {
+      state.active = false;
+      if (headlineRef.current) {
+        headlineRef.current.style.transform = 'translate3d(0px, 0px, 0px)';
+      }
+    };
+
+    const onClick = () => {
+      setFlashPulse(true);
+      setTimeout(() => setFlashPulse(false), 480);
+    };
+
+    section.addEventListener('pointermove', onPointerMove);
+    section.addEventListener('pointerleave', onPointerLeave);
+    section.addEventListener('click', onClick);
+
+    const tick = (now) => {
+      // Gentle autonomous studio lamp drift when cursor isn't hovering (looks alive on mobile too)
+      if (!state.active) {
+        const t = now * 0.00038;
+        state.tx = 50 + Math.sin(t) * 22;
+        state.ty = 46 + Math.cos(t * 0.75) * 14;
+      }
+
+      state.x += (state.tx - state.x) * 0.1;
+      state.y += (state.ty - state.y) * 0.1;
+
+      section.style.setProperty('--spot-x', `${state.x.toFixed(2)}%`);
+      section.style.setProperty('--spot-y', `${state.y.toFixed(2)}%`);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      section.removeEventListener('pointermove', onPointerMove);
+      section.removeEventListener('pointerleave', onPointerLeave);
+      section.removeEventListener('click', onClick);
+    };
+  }, []);
+
   return (
-    <section id="contact" className="chapter closing-chapter">
-      <div
-        className="chapter-bg-media"
-        style={{
-          backgroundImage: 'url(/images/hero-scenery.jpg)',
-          opacity: 0.34,
-          filter: 'saturate(0.75) brightness(0.65)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="chapter-bg-scrim"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(8,8,10,0.92) 0%, rgba(8,8,10,0.55) 45%, rgba(8,8,10,0.92) 100%)',
-        }}
-        aria-hidden="true"
-      />
+    <section
+      id="contact"
+      ref={sectionRef}
+      className={`chapter closing-chapter ${beamBoost ? 'beam-boost' : ''} ${flashPulse ? 'beam-flash' : ''}`}
+    >
+      {/* Subtle ghost silhouette visible in obsidian darkness */}
+      <div className="closing-photo-ghost" aria-hidden="true" />
+
+      {/* Cursor-masked high-contrast monochrome architectural scenery reveal */}
+      <div className="closing-photo-reveal" aria-hidden="true" />
+
+      {/* Warm studio lamp rim halation following cursor */}
+      <div className="closing-lamp-glow" aria-hidden="true" />
+
+      {/* Soft top/bottom vignette so typography stays razor-sharp */}
+      <div className="closing-vignette" aria-hidden="true" />
 
       <div className="chapter-inner">
         <div className="chapter-top">
           <span className="chapter-code">06 // CONTACT</span>
-          <span className="chapter-code">OPEN TO WORK &amp; STUDIO INQUIRIES</span>
+          <span className="chapter-code">
+            {copied ? 'EMAIL COPIED TO CLIPBOARD ✓' : 'OPEN TO WORK & STUDIO INQUIRIES'}
+          </span>
         </div>
 
-        <h2 className="closing-headline">Let’s talk.</h2>
+        <button
+          type="button"
+          ref={headlineRef}
+          className="closing-headline closing-headline-btn"
+          onClick={handleCopyEmail}
+          onMouseEnter={() => setBeamBoost(true)}
+          onMouseLeave={() => setBeamBoost(false)}
+          title="Click to copy bhumith@kiksstudios.com"
+        >
+          Let’s talk.
+        </button>
 
-        <div className="closing-links">
+        <div
+          className="closing-links"
+          onMouseEnter={() => setBeamBoost(true)}
+          onMouseLeave={() => setBeamBoost(false)}
+        >
           <div className="closing-link-group">
             <a
               href={PORTFOLIO.studio.url}
@@ -56,6 +158,15 @@ export default function MinimalClosing() {
               <span>{PORTFOLIO.links.email}</span>
               <ArrowUpRight size={14} />
             </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className={`arch-link closing-inline-copy ${copied ? 'copied' : ''}`}
+            >
+              {copied ? <Check size={13} /> : <Copy size={13} />}
+              <span>{copied ? 'Copied' : 'Copy Mail'}</span>
+            </button>
           </div>
 
           <div className="closing-link-group">

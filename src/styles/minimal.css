@@ -1043,13 +1043,94 @@ button {
 }
 
 /* ==========================================================================
-   CHAPTER 06 — CLOSING (Echoing Dusk Scenery Horizon)
+   CHAPTER 06 — CLOSING (Cursor Spotlight Photo Reveal over Nocturne Plate)
    ========================================================================== */
 .closing-chapter {
-  min-height: 78vh;
+  --spot-x: 50%;
+  --spot-y: 48%;
+  --spot-r: 340px;
+  min-height: 82vh;
   display: flex;
   align-items: flex-end;
   padding-bottom: clamp(36px, 5vh, 64px);
+  background: #060608;
+  border-top: 1px solid var(--line);
+}
+
+.closing-chapter.beam-boost {
+  --spot-r: 450px;
+}
+
+.closing-chapter.beam-flash {
+  --spot-r: 920px;
+}
+
+.closing-photo-ghost,
+.closing-photo-reveal {
+  position: absolute;
+  inset: -4% 0;
+  background-image: url('/images/contact-nocturne.jpg'), url('/images/backend-arch.jpg');
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+.closing-photo-ghost {
+  z-index: 0;
+  opacity: 0.09;
+  filter: grayscale(1) contrast(1.1) brightness(0.6);
+}
+
+.closing-photo-reveal {
+  z-index: 1;
+  opacity: 0.92;
+  filter: grayscale(0.95) contrast(1.22) brightness(0.92);
+  -webkit-mask-image: radial-gradient(
+    circle var(--spot-r) at var(--spot-x) var(--spot-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.72) 38%,
+    rgba(0, 0, 0, 0.16) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--spot-r) at var(--spot-x) var(--spot-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.72) 38%,
+    rgba(0, 0, 0, 0.16) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.closing-lamp-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle var(--spot-r) at var(--spot-x) var(--spot-y),
+    rgba(243, 241, 236, 0.11) 0%,
+    rgba(243, 241, 236, 0.03) 45%,
+    rgba(243, 241, 236, 0) 78%
+  );
+}
+
+.closing-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 6, 8, 0.92) 0%,
+    rgba(6, 6, 8, 0.25) 36%,
+    rgba(6, 6, 8, 0.34) 68%,
+    rgba(6, 6, 8, 0.92) 100%
+  );
+}
+
+.closing-chapter .chapter-inner {
+  z-index: 3;
 }
 
 .closing-headline {
@@ -1060,6 +1141,19 @@ button {
   letter-spacing: -0.015em;
   text-transform: uppercase;
   margin: 0;
+}
+
+.closing-headline-btn {
+  display: inline-block;
+  text-align: left;
+  color: var(--ink);
+  transition: transform 0.22s ease-out, color 0.25s ease, letter-spacing 0.35s var(--ease);
+  will-change: transform;
+}
+
+.closing-headline-btn:hover {
+  color: #ffffff;
+  letter-spacing: 0.005em;
 }
 
 .closing-links {
@@ -1077,6 +1171,15 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: clamp(18px, 3vw, 36px);
+}
+
+.closing-inline-copy {
+  color: var(--ink-muted);
+}
+
+.closing-inline-copy.copied {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.5);
 }
 
 .footer-bar {
